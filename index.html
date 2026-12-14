@@ -124,7 +124,7 @@
     padding: 28px;
     box-shadow: var(--shadow-soft);
     border: 2px solid rgba(255, 255, 255, 0.9);
-    max-width: 820px;
+    max-width: 840px;
     width: 100%;
     margin: 0 auto;
   }
@@ -288,11 +288,11 @@
 
   .settings-row {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: 1.45fr 1fr;
     gap: 18px;
     margin-bottom: 22px;
   }
-  @media (max-width: 680px) {
+  @media (max-width: 720px) {
     .settings-row { grid-template-columns: 1fr; }
   }
 
@@ -316,36 +316,43 @@
     gap: 8px;
     flex-wrap: wrap;
   }
+
+  /* Grid 2x2 limpo para os 4 níveis (Kids, Básico, Intermediário, Avançado) */
+  #level-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  #time-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
   .pill-btn {
-    flex: 1 1 auto;
-    min-width: 82px;
     padding: 10px 12px;
     border-radius: 10px;
     border: 2px solid #cbd5e1;
     background: #fff;
     font-family: inherit;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #334155;
     cursor: pointer;
     text-align: center;
-    white-space: nowrap;
+    transition: all 0.15s ease;
   }
   .pill-btn.active {
     background: var(--sea-deep);
     border-color: var(--sea-deep);
     color: #fff;
+    box-shadow: 0 3px 8px rgba(11, 79, 120, 0.2);
   }
 
-  @media (max-width: 680px) {
+  @media (max-width: 440px) {
     #level-pills {
-      flex-direction: column;
-    }
-    #level-pills .pill-btn {
-      width: 100%;
-    }
-    #time-pills .pill-btn {
-      flex: 1 1 calc(50% - 8px);
+      grid-template-columns: 1fr;
     }
   }
 
@@ -715,7 +722,7 @@
     margin-bottom: 8px;
   }
 
-  /* CRONÔMETRO DINÂMICO DO DESAFIO (10s / 15s / 20s) */
+  /* CRONÔMETRO DINÂMICO DO DESAFIO (12s Kids / 10s Básico / 15s Interm. / 20s Avançado) */
   .challenge-timer-wrap {
     margin: 8px auto 12px;
     width: 100%;
@@ -906,6 +913,7 @@
         <div class="setting-group">
           <span>Nível dos Desafios</span>
           <div id="level-pills" class="pill-group">
+            <button type="button" class="pill-btn" data-level="kids">🧸 Kids (Pre-A1)</button>
             <button type="button" class="pill-btn active" data-level="basic">Básico</button>
             <button type="button" class="pill-btn" data-level="intermediate">Intermediário</button>
             <button type="button" class="pill-btn" data-level="advanced">Avançado</button>
@@ -1088,7 +1096,7 @@
         Responda para marcar +10 pontos
       </div>
 
-      <!-- Contador dinâmico por nível (10s / 15s / 20s) -->
+      <!-- Contador dinâmico por nível -->
       <div class="challenge-timer-wrap">
         <div id="challenge-timer-text" class="challenge-timer-header">
           ⏱️ Tempo para responder: <span id="challenge-seconds">10</span>s
@@ -1170,9 +1178,97 @@
 
 <script>
 /* ==========================================================================
-   BANCO DE 240 QUESTÕES (80 BÁSICO, 80 INTERMEDIÁRIO, 80 AVANÇADO)
+   BANCO DE 320 QUESTÕES (80 KIDS PRE-A1, 80 BÁSICO, 80 INTERMEDIÁRIO, 80 AVANÇADO)
    ========================================================================== */
 const QUESTION_BANK = {
+  kids: [
+    // Personal Questions — Pre-A1 (28)
+    { type: "Personal Question", q: "What's your name?", a: "My name is [Name]. / I'm [Name]." },
+    { type: "Personal Question", q: "How are you?", a: "I'm happy / fine / good!" },
+    { type: "Personal Question", q: "How old are you?", a: "I am [8] years old. / I'm [8]." },
+    { type: "Personal Question", q: "Do you have a pet?", a: "Yes, I have a dog / cat. / No, I don't." },
+    { type: "Personal Question", q: "What color are your eyes?", a: "My eyes are brown / black / green / blue." },
+    { type: "Personal Question", q: "What is your favorite color?", a: "My favorite color is blue / pink / red..." },
+    { type: "Personal Question", q: "What is your favorite animal?", a: "My favorite animal is the dog / cat / lion..." },
+    { type: "Personal Question", q: "Do you like apples?", a: "Yes, I do! / No, I don't." },
+    { type: "Personal Question", q: "Do you like bananas?", a: "Yes, I do! / No, I don't." },
+    { type: "Personal Question", q: "Do you like dogs?", a: "Yes, I do! / No, I don't." },
+    { type: "Personal Question", q: "Do you like cats?", a: "Yes, I do! / No, I don't." },
+    { type: "Personal Question", q: "Can you jump?", a: "Yes, I can!" },
+    { type: "Personal Question", q: "Can you run fast?", a: "Yes, I can! / No, I can't." },
+    { type: "Personal Question", q: "Can you fly?", a: "No, I can't!" },
+    { type: "Personal Question", q: "Can you sing?", a: "Yes, I can! / No, I can't." },
+    { type: "Personal Question", q: "Are you happy today?", a: "Yes, I am! / No, I'm not." },
+    { type: "Personal Question", q: "Are you a boy or a girl?", a: "I am a boy. / I am a girl." },
+    { type: "Personal Question", q: "What color is the sun?", a: "The sun is yellow." },
+    { type: "Personal Question", q: "What color is the sky?", a: "The sky is blue." },
+    { type: "Personal Question", q: "What color is a banana?", a: "A banana is yellow." },
+    { type: "Personal Question", q: "What color is grass?", a: "Grass is green." },
+    { type: "Personal Question", q: "What is your favorite toy?", a: "My favorite toy is my ball / doll / car..." },
+    { type: "Personal Question", q: "Do you have a brother?", a: "Yes, I do. / No, I don't." },
+    { type: "Personal Question", q: "Do you have a sister?", a: "Yes, I do. / No, I don't." },
+    { type: "Personal Question", q: "What is your favorite food?", a: "My favorite food is pizza / cake / ice cream..." },
+    { type: "Personal Question", q: "Are you sleepy?", a: "Yes, I am. / No, I'm not." },
+    { type: "Personal Question", q: "How many fingers do you have?", a: "I have ten fingers." },
+    { type: "Personal Question", q: "What is your favorite number?", a: "My favorite number is [7]." },
+
+    // Transform the Sentence — Pre-A1 (26)
+    { type: "Transform the Sentence", q: "Change into the negative form: \"I am happy.\"", a: "I am not (I'm not) happy." },
+    { type: "Transform the Sentence", q: "Change into the negative form: \"It is a dog.\"", a: "It is not (isn't) a dog." },
+    { type: "Transform the Sentence", q: "Change into the negative form: \"I like milk.\"", a: "I do not (don't) like milk." },
+    { type: "Transform the Sentence", q: "Change into the negative form: \"I can jump.\"", a: "I cannot (can't) jump." },
+    { type: "Transform the Sentence", q: "Change into the interrogative form: \"You are happy.\"", a: "Are you happy?" },
+    { type: "Transform the Sentence", q: "Change into the interrogative form: \"It is a cat.\"", a: "Is it a cat?" },
+    { type: "Transform the Sentence", q: "Change into the interrogative form: \"You like pizza.\"", a: "Do you like pizza?" },
+    { type: "Transform the Sentence", q: "Change into the interrogative form: \"You can swim.\"", a: "Can you swim?" },
+    { type: "Transform the Sentence", q: "Change into the affirmative form: \"I'm not sad.\"", a: "I am (I'm) sad." },
+    { type: "Transform the Sentence", q: "Change into the affirmative form: \"I don't like fish.\"", a: "I like fish." },
+    { type: "Transform the Sentence", q: "Change into the negative form: \"She is my mom.\"", a: "She is not (isn't) my mom." },
+    { type: "Transform the Sentence", q: "Change into the negative form: \"He is my dad.\"", a: "He is not (isn't) my dad." },
+    { type: "Transform the Sentence", q: "Change into the interrogative form: \"She is a girl.\"", a: "Is she a girl?" },
+    { type: "Transform the Sentence", q: "Change into the interrogative form: \"He is a boy.\"", a: "Is he a boy?" },
+    { type: "Transform the Sentence", q: "Change into the plural form: \"One cat.\"", a: "Two cats." },
+    { type: "Transform the Sentence", q: "Change into the plural form: \"One apple.\"", a: "Two apples." },
+    { type: "Transform the Sentence", q: "Change into the plural form: \"One ball.\"", a: "Two balls." },
+    { type: "Transform the Sentence", q: "Change into the negative form: \"The ball is red.\"", a: "The ball is not (isn't) red." },
+    { type: "Transform the Sentence", q: "Change into the interrogative form: \"The dog is big.\"", a: "Is the dog big?" },
+    { type: "Transform the Sentence", q: "Change into the negative form: \"I have a bike.\"", a: "I do not (don't) have a bike." },
+    { type: "Transform the Sentence", q: "Change into the interrogative form: \"You have a pet.\"", a: "Do you have a pet?" },
+    { type: "Transform the Sentence", q: "Change into the affirmative form: \"It isn't blue.\"", a: "It is (It's) blue." },
+    { type: "Transform the Sentence", q: "Change into the negative form: \"We are friends.\"", a: "We are not (aren't) friends." },
+    { type: "Transform the Sentence", q: "Change into the interrogative form: \"They are big.\"", a: "Are they big?" },
+    { type: "Transform the Sentence", q: "Change into the negative form: \"I can dance.\"", a: "I cannot (can't) dance." },
+    { type: "Transform the Sentence", q: "Change into the affirmative form: \"I can't fly.\"", a: "I can fly." },
+
+    // Unscramble the Sentence — Pre-A1 (26)
+    { type: "Unscramble the Sentence", q: "am - I - happy", a: "I am happy." },
+    { type: "Unscramble the Sentence", q: "is - it - a - cat", a: "It is a cat." },
+    { type: "Unscramble the Sentence", q: "like - I - apples", a: "I like apples." },
+    { type: "Unscramble the Sentence", q: "red - is - ball - the", a: "The ball is red." },
+    { type: "Unscramble the Sentence", q: "dog - big - a - is - it", a: "It is a big dog." },
+    { type: "Unscramble the Sentence", q: "have - I - a - dog", a: "I have a dog." },
+    { type: "Unscramble the Sentence", q: "name - my - is - Leo", a: "My name is Leo." },
+    { type: "Unscramble the Sentence", q: "blue - is - sky - the", a: "The sky is blue." },
+    { type: "Unscramble the Sentence", q: "can - I - jump", a: "I can jump." },
+    { type: "Unscramble the Sentence", q: "yellow - is - sun - the", a: "The sun is yellow." },
+    { type: "Unscramble the Sentence", q: "mom - love - I - my", a: "I love my mom." },
+    { type: "Unscramble the Sentence", q: "dad - love - I - my", a: "I love my dad." },
+    { type: "Unscramble the Sentence", q: "is - she - friend - my", a: "She is my friend." },
+    { type: "Unscramble the Sentence", q: "he - brother - my - is", a: "He is my brother." },
+    { type: "Unscramble the Sentence", q: "like - I - ice cream", a: "I like ice cream." },
+    { type: "Unscramble the Sentence", q: "car - is - fast - the", a: "The car is fast." },
+    { type: "Unscramble the Sentence", q: "fish - small - a - is - it", a: "It is a small fish." },
+    { type: "Unscramble the Sentence", q: "green - is - frog - the", a: "The frog is green." },
+    { type: "Unscramble the Sentence", q: "two - have - I - eyes", a: "I have two eyes." },
+    { type: "Unscramble the Sentence", q: "pink - is - pig - the", a: "The pig is pink." },
+    { type: "Unscramble the Sentence", q: "book - is - my - it", a: "It is my book." },
+    { type: "Unscramble the Sentence", q: "can - run - I", a: "I can run." },
+    { type: "Unscramble the Sentence", q: "is - today - hot", a: "Today is hot. / It is hot today." },
+    { type: "Unscramble the Sentence", q: "like - bananas - I", a: "I like bananas." },
+    { type: "Unscramble the Sentence", q: "toy - new - a - is - it", a: "It is a new toy." },
+    { type: "Unscramble the Sentence", q: "good - am - I", a: "I am good." }
+  ],
+
   basic: [
     // Personal Questions (28)
     { type: "Personal Question", q: "What's your name?", a: "My name is [Name]. / I'm [Name]." },
@@ -1439,9 +1535,10 @@ const QUESTION_BANK = {
 };
 
 /* ==========================================================================
-   TEMPO POR NÍVEL DE DIFICULDADE (10s BÁSICO, 15s INTERMEDIÁRIO, 20s AVANÇADO)
+   TEMPO POR NÍVEL DE DIFICULDADE (12s KIDS, 10s BÁSICO, 15s INTERM., 20s AVANÇADO)
    ========================================================================== */
 const LEVEL_CHALLENGE_SECONDS = {
+  kids: 12,
   basic: 10,
   intermediate: 15,
   advanced: 20
@@ -1505,9 +1602,9 @@ const ROWS = [1, 2, 3, 4];
 const PEER_PREFIX = 'eng-naval-battle-v1-';
 
 const state = {
-  gameMode: 'local', // 'local' ou 'online'
+  gameMode: 'local',
   isHost: true,
-  myPlayerNum: 1,    // 1 ou 2 no modo online
+  myPlayerNum: 1,
   myOnlineColorId: 'red',
   roomCode: '',
   peer: null,
@@ -1566,7 +1663,6 @@ function renderSetupSwatches() {
   onlineWrap.innerHTML = '';
 
   BOAT_COLORS.forEach(c => {
-    // Local P1
     const btn1 = document.createElement('button');
     btn1.type = 'button';
     btn1.className = 'swatch-btn' + (state.p1.colorId === c.id ? ' selected' : '') + (state.p2.colorId === c.id ? ' disabled' : '');
@@ -1579,7 +1675,6 @@ function renderSetupSwatches() {
     };
     p1Wrap.appendChild(btn1);
 
-    // Local P2
     const btn2 = document.createElement('button');
     btn2.type = 'button';
     btn2.className = 'swatch-btn' + (state.p2.colorId === c.id ? ' selected' : '') + (state.p1.colorId === c.id ? ' disabled' : '');
@@ -1592,7 +1687,6 @@ function renderSetupSwatches() {
     };
     p2Wrap.appendChild(btn2);
 
-    // Online My Color
     const btnOn = document.createElement('button');
     btnOn.type = 'button';
     btnOn.className = 'swatch-btn' + (state.myOnlineColorId === c.id ? ' selected' : '');
@@ -1628,7 +1722,6 @@ document.querySelectorAll('#time-pills .pill-btn').forEach(btn => {
 
 renderSetupSwatches();
 
-// Verifica se abriu por link de convite (?room=XXXX)
 (function checkInviteParam() {
   const params = new URLSearchParams(window.location.search);
   const room = params.get('room');
@@ -1676,7 +1769,6 @@ function sendNet(payload) {
   }
 }
 
-// CRIAR SALA (HOST = PLAYER 1)
 document.getElementById('btn-create-room').onclick = () => {
   hideOnlineError();
   if (typeof Peer === 'undefined') {
@@ -1724,7 +1816,6 @@ document.getElementById('btn-create-room').onclick = () => {
   });
 };
 
-// ENTRAR EM SALA (GUEST = PLAYER 2)
 document.getElementById('btn-join-room').onclick = () => {
   hideOnlineError();
   if (typeof Peer === 'undefined') {
@@ -1825,7 +1916,6 @@ function handleNetMessage(msg) {
     case 'HELLO_GUEST': {
       if (!state.isHost) return;
       state.p2.name = msg.name || 'Team Pirates';
-      // Evita cores idênticas automaticamente
       if (msg.colorId === state.p1.colorId) {
         const alt = BOAT_COLORS.find(c => c.id !== state.p1.colorId);
         state.p2.colorId = alt ? alt.id : 'blue';
@@ -1930,7 +2020,6 @@ function enterOnlineShipPlacement() {
   document.getElementById('screen-lobby').classList.add('hidden');
   document.getElementById('screen-place').classList.remove('hidden');
 
-  // No modo online cada um está no próprio aparelho: vai direto ao tabuleiro!
   document.getElementById('place-privacy-cover').classList.add('hidden');
   document.getElementById('place-board-area').classList.remove('hidden');
   document.getElementById('online-waiting-ship').classList.add('hidden');
@@ -2032,7 +2121,6 @@ document.getElementById('btn-confirm-ship').onclick = () => {
     return;
   }
 
-  // Modo local
   if (state.placingPlayer === 1) {
     state.p1.shipCoord = state.tempSelectedCoord;
     state.placingPlayer = 2;
@@ -2088,6 +2176,7 @@ function startMatch() {
   document.getElementById('screen-game').classList.remove('hidden');
 
   const levelNames = {
+    kids: 'KIDS (PRE-A1)',
     basic: 'BÁSICO',
     intermediate: 'INTERMEDIÁRIO',
     advanced: 'AVANÇADO'
@@ -2264,7 +2353,7 @@ function executeAttackCell(boardOwnerNum, coord, shouldBroadcast) {
 }
 
 /* ==========================================================================
-   MODAL DE DESAFIO EM INGLÊS + CRONÔMETRO DINÂMICO (10s / 15s / 20s)
+   MODAL DE DESAFIO EM INGLÊS + CRONÔMETRO DINÂMICO
    ========================================================================== */
 function openChallengeModal(coord, questionObj) {
   state.isPaused = true;
@@ -2280,7 +2369,6 @@ function openChallengeModal(coord, questionObj) {
   ansBox.classList.add('hidden');
   document.getElementById('btn-toggle-answer').textContent = '👁️ Mostrar Gabarito / Sugestão';
 
-  // No modo online: o atacante responde; o oponente/professor valida a resposta
   const isAttackerOnOnline = state.gameMode === 'online' && state.currentTurn === state.myPlayerNum;
   document.getElementById('challenge-judge-actions').classList.toggle('hidden', isAttackerOnOnline);
   document.getElementById('teacher-answer-wrap').classList.toggle('hidden', isAttackerOnOnline);
@@ -2494,7 +2582,12 @@ function generateResultImage(winnerTitle, reasonText) {
   drawPlayerSummaryBox(ctx, 85, 255, 345, 195, state.p1);
   drawPlayerSummaryBox(ctx, 470, 255, 345, 195, state.p2);
 
-  const levelMap = { basic: 'Nível Básico', intermediate: 'Nível Intermediário', advanced: 'Nível Avançado' };
+  const levelMap = {
+    kids: 'Nível Kids (Pre-A1)',
+    basic: 'Nível Básico',
+    intermediate: 'Nível Intermediário',
+    advanced: 'Nível Avançado'
+  };
   ctx.fillStyle = '#64748b';
   ctx.font = 'bold 17px sans-serif';
   ctx.fillText(`${levelMap[state.level]} • 10 pontos por desafio acertado`, W / 2, 482);
